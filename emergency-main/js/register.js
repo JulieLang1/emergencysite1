@@ -1,0 +1,37 @@
+const form = document.querySelector("form");
+
+const firstNameOutput = document.querySelector("#first_name_output");
+const lastNameOutput = document.querySelector("#last_name_output");
+const emailOutput = document.querySelector("#E-mail_output");
+const PhoneOutput = document.querySelector("#Phone_output");
+const termsOutput = document.querySelector("#terms_output");
+
+function cancelPopup(event) {
+  event.preventDefault();
+  form.querySelector(":user-invalid").focus();
+}
+
+function handleSubmit(event) {
+  event.preventDefault();
+
+  // 1. Saml værdierne fra formularen
+  const formData = new FormData(form);
+  const firstName = formData.get("first_name");
+  const lastName = formData.get("last_name");
+  const email = formData.get("email");
+  const Phone = formData.get("Phone");
+  const terms = formData.get("accept_terms");
+  // 2. Vis værdierne i de rigtige output-felter
+
+  firstNameOutput.textContent = firstName;
+  lastNameOutput.textContent = lastName;
+  emailOutput.textContent = email;
+  PhoneOutput.textContent = Phone;
+  termsOutput.textContent = terms;
+  // 2. Vis værdierne i de rigtige output-felter
+
+  form.reset();
+}
+
+form.addEventListener("invalid", cancelPopup, true);
+form.addEventListener("submit", handleSubmit);
